@@ -1,7 +1,8 @@
-
+import config
+import checks
 
 def large_packets(logs):
-    large_packets = [log for log in logs if int(log[-1]) > 5000]
+    large_packets = [log[1] for log in logs if int(log[-1]) > 5000]
     return large_packets
 
 def traffic_tagging(logs):
@@ -25,3 +26,24 @@ def port_to_protocol_mapping(logs):
         protocol = log[4]
         ports_mapping[port] = protocol
     return ports_mapping
+
+def identifying_suspicions(logs):
+    EXTERNAL = checks.get_external_ip(logs)
+    SENSITIVE = config.sensitive_ports(logs)
+    LARGE = large_packets(logs)
+    NIGHT = checks.night_activity(logs)
+    suspicions_dict = {}
+    for log in logs:
+        lis_suspicion = []
+        s_ip = log[1]
+        if s_ip in EXTERNAL:
+            lis_suspicion.append("EXTERNAL_IP")
+        if s_ip in SENSITIVE:
+            lis_suspicion.append("SENSITIVE_PORT")
+        if s_ip in LARGE:
+            lis_suspicion.append("LARGE_PACKET")
+        if s_ip in NIGHT:
+            lis_suspicion.append("NIGHT_ACTIVITY")
+        if lis_suspicion:
+            suspicions_dict[s_ip] = lis_suspicion
+    return suspicions_dict
