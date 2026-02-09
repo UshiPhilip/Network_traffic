@@ -47,3 +47,11 @@ def identifying_suspicions(logs):
         if lis_suspicion:
             suspicions_dict[s_ip] = lis_suspicion
     return suspicions_dict
+
+def filtering_suspicions(logs):
+    sus_dict = identifying_suspicions(logs)
+    filtered_suspicions = {}
+    for key, value in sus_dict.items():
+        if len(value) >= 2:
+            filtered_suspicions.update({key: value})
+    return filtered_suspicions
