@@ -11,3 +11,7 @@ def get_external_ip(logs):
 def sensitive_ports(logs):
     sensitive_ports = [log for log in logs if log[3] in ["22", "23", "3389"]]
     return sensitive_ports
+
+def large_packets(logs):
+    large_packets = [log for log in logs if int(log[-1]) > 5000]
+    return large_packets
