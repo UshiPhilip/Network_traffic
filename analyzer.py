@@ -17,3 +17,11 @@ def count_requests(logs):
         else:
             requests[s_ip] = 1
     return requests
+
+def port_to_protocol_mapping(logs):
+    ports_mapping = {}
+    for log in logs:
+        port = log[3]
+        protocol = log[4]
+        ports_mapping[port] = protocol
+    return ports_mapping
