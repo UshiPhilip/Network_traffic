@@ -1,15 +1,28 @@
 import config
 import checks
 
+"""
+Analyzing and identifying suspicions IPs
+"""
+
 def large_packets(logs):
+    """
+    return a list of IPs that have data that is larger than 5000 byts.
+    """
     large_packets = [log[1] for log in logs if int(log[-1]) > 5000]
     return large_packets
 
 def traffic_tagging(logs):
+    """
+    return a new list of IPs with a tag "LARGE" or "NORMAL" depends on the data's size.
+    """
     tagged_logs = [log + ["LARGE"] if int(log[-1]) > 5000 else log + ["NORMAL"] for log in logs]
     return tagged_logs
 
 def count_requests(logs):
+    """
+    return a dictionary of how meny requests each IP has.
+    """
     requests = {}
     for log in logs:
         s_ip = log[1]
@@ -20,6 +33,9 @@ def count_requests(logs):
     return requests
 
 def port_to_protocol_mapping(logs):
+    """
+    return a dictionary each port which protocol it used.
+    """
     ports_mapping = {}
     for log in logs:
         port = log[3]
@@ -28,6 +44,9 @@ def port_to_protocol_mapping(logs):
     return ports_mapping
 
 def identifying_suspicions(logs):
+    """
+    return a dictionary that each IP has a list of suspicions.
+    """
     EXTERNAL = checks.get_external_ip(logs)
     SENSITIVE = config.sensitive_ports(logs)
     LARGE = large_packets(logs)
@@ -49,6 +68,9 @@ def identifying_suspicions(logs):
     return suspicions_dict
 
 def filtering_suspicions(logs):
+    """
+    return a dictionary only with IPs that have two or more suspicions.
+    """
     sus_dict = identifying_suspicions(logs)
     filtered_suspicions = {}
     for key, value in sus_dict.items():
