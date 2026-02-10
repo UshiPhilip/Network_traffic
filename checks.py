@@ -13,14 +13,6 @@ def get_external_ip(logs):
 
 def night_activity(logs):
     """
-    return a dictionary with IPs that active at night.
+    return a list with IPs that active at night.
     """
-    night_activity = []
-    start_time = datetime.datetime.strptime("00:00:00", "%H:%M:%S").time()
-    end_time = datetime.datetime.strptime("06:00:00", "%H:%M:%S").time()
-    for log in logs:
-        date = log[0]
-        timestamp = datetime.datetime.strptime(date, "%Y-%m-%d %H:%M:%S").time()
-        if start_time <= timestamp <= end_time:
-            night_activity.append(log[1])
-    return night_activity
+    return list(map(lambda log: log[1], filter(lambda log: datetime.datetime.strptime(log[0], "%Y-%m-%d %H:%M:%S").time() <= datetime.time(6, 0, 0), logs)))
