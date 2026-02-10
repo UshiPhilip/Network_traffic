@@ -1,5 +1,6 @@
 import config
 import checks
+import datetime
 
 """
 Analyzing and identifying suspicions IPs
@@ -77,3 +78,9 @@ def filtering_suspicions(logs):
         if len(value) >= 2:
             filtered_suspicions.update({key: value})
     return filtered_suspicions
+
+def get_hours_activity(logs):
+    """
+    return a list of only activity hours.
+    """
+    return list(map(lambda log: datetime.datetime.strptime(log[0], "%Y-%m-%d %H:%M:%S").hour, logs))
