@@ -64,8 +64,7 @@ def identifying_suspicions(logs):
             lis_suspicion.append("LARGE_PACKET")
         if s_ip in NIGHT:
             lis_suspicion.append("NIGHT_ACTIVITY")
-        if lis_suspicion:
-            suspicions_dict[s_ip] = lis_suspicion
+        suspicions_dict[s_ip] = lis_suspicion
     return suspicions_dict
 
 def filtering_suspicions(logs):
@@ -108,3 +107,11 @@ def check_on_line(log, sus_dict):
     return all suspicions that this log has
     """
     return list(filter(lambda name: sus_dict[name](log), sus_dict))
+
+def processing_entire_log(logs):
+    """
+    return logs with one or more suspicions
+    """
+    sus_dict = check_suspicions()
+    checked_logs = list(map(lambda log: (log, check_on_line(log, sus_dict)), logs))
+    return list(filter(lambda x: len(x[1]) > 0, checked_logs))
