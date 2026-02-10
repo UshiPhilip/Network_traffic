@@ -90,3 +90,12 @@ def package_size_conversion(logs):
     return a list with converted size packets from bytes to kilobytes.
     """
     return list(map(lambda log: int(log[-1]) / 1024, logs))
+
+def check_suspicions():
+    suspicion_checks = {
+        "EXTERNAL_IP": lambda row: not row[1].startswith("10.") and not row[1].startswith("192.168."),
+        "SENSITIVE_PORT": lambda row: row[3] in ("22", "23", "3389"),
+        "LARGE_PACKET": lambda row: int(row[5]) > 5000,
+        "NIGHT_ACTIVITY": lambda row: datetime.datetime.strptime(row[0], "%Y-%m-%d %H:%M:%S").time() <= datetime.time(6,0,0)
+    }
+    return suspicion_checks
