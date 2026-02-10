@@ -84,3 +84,9 @@ def get_hours_activity(logs):
     return a list of only activity hours.
     """
     return list(map(lambda log: datetime.datetime.strptime(log[0], "%Y-%m-%d %H:%M:%S").hour, logs))
+
+def package_size_conversion(logs):
+    """
+    return a list with converted size packets from bytes to kilobytes.
+    """
+    return list(map(lambda log: int(log[-1]) / 1024, logs))
