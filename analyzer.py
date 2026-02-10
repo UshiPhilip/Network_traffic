@@ -92,6 +92,9 @@ def package_size_conversion(logs):
     return list(map(lambda log: int(log[-1]) / 1024, logs))
 
 def check_suspicions():
+    """
+    function check_suspicions returns a dictionary with lambda functions to check suspicions
+    """
     suspicion_checks = {
         "EXTERNAL_IP": lambda row: not row[1].startswith("10.") and not row[1].startswith("192.168."),
         "SENSITIVE_PORT": lambda row: row[3] in ("22", "23", "3389"),
@@ -99,3 +102,9 @@ def check_suspicions():
         "NIGHT_ACTIVITY": lambda row: datetime.datetime.strptime(row[0], "%Y-%m-%d %H:%M:%S").time() <= datetime.time(6,0,0)
     }
     return suspicion_checks
+
+def check_on_line(log, sus_dict):
+    """
+    return all suspicions that this log has
+    """
+    return list(filter(lambda name: sus_dict[name](log), sus_dict))
