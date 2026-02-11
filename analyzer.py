@@ -1,6 +1,7 @@
 import config
 import checks
 import datetime
+import reader
 
 """
 Analyzing and identifying suspicions IPs
@@ -115,3 +116,8 @@ def processing_entire_log(logs):
     sus_dict = check_suspicions()
     checked_logs = list(map(lambda log: (log, check_on_line(log, sus_dict)), logs))
     return list(filter(lambda x: len(x[1]) > 0, checked_logs))
+
+def filtering_suspicions_logs(logs, sus_dict):
+    for log in logs:
+        if check_on_line(log, sus_dict):
+            yield log
