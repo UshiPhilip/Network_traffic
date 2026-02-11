@@ -38,12 +38,7 @@ def port_to_protocol_mapping(logs):
     """
     return a dictionary each port which protocol it used.
     """
-    ports_mapping = {}
-    for log in logs:
-        port = log[3]
-        protocol = log[4]
-        ports_mapping[port] = protocol
-    return ports_mapping
+    return {log[3]: log[4] for log in logs}
 
 def identifying_suspicions(logs):
     """
