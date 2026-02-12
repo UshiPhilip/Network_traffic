@@ -126,3 +126,9 @@ def add_suspicion_details(logs, sus_dict):
         if suspicions:
             yield (log, suspicions)
 
+def count_suspicions_logs(logs, sus_dict):
+    """
+    gets a generator logs and returns a count og logs with suspicions.
+    """
+    return sum(1 for log in logs if check_on_line(log, sus_dict))
+
