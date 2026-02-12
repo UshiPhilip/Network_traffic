@@ -91,10 +91,10 @@ def check_suspicions():
     function check_suspicions returns a dictionary with lambda functions to check suspicions
     """
     suspicion_checks = {
+        "NIGHT_ACTIVITY": lambda row: datetime.datetime.strptime(row[0], "%Y-%m-%d %H:%M:%S").time() <= datetime.time(6,0,0),
         "EXTERNAL_IP": lambda row: not row[1].startswith("10.") and not row[1].startswith("192.168."),
         "SENSITIVE_PORT": lambda row: row[3] in ("22", "23", "3389"),
         "LARGE_PACKET": lambda row: int(row[5]) > 5000,
-        "NIGHT_ACTIVITY": lambda row: datetime.datetime.strptime(row[0], "%Y-%m-%d %H:%M:%S").time() <= datetime.time(6,0,0)
     }
     return suspicion_checks
 
@@ -116,3 +116,13 @@ def filtering_suspicions_logs(logs, sus_dict):
     for log in logs:
         if check_on_line(log, sus_dict):
             yield log
+
+def add_suspicion_details(logs, sus_dict):
+    """
+    gets generator lines and return generator a tuple of log and suspicions details.
+    """
+    for log in logs:
+        suspicions = check_on_line(log, sus_dict)
+        if suspicions:
+            yield (log, suspicions)
+

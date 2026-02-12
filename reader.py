@@ -6,5 +6,5 @@ def load_csv(path):
 
 def load_csv_generator(path):
     with open(path, "r") as logs:
-        for log in logs:
+        for log in csv.reader(logs):
             yield log
